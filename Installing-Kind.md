@@ -1,16 +1,14 @@
-#########
-# Setup #
-#########
 
-# Install kind (https://kind.sigs.k8s.io/docs/user/quick-start/#installation)
+# Setup 
 
-# Install Docker Desktop if macOS or Windows, or Docker if Linux
+Install kind (https://kind.sigs.k8s.io/docs/user/quick-start/#installation)
 
-# Disable Kubernetes in Docker Desktop
+Install Docker Desktop if macOS or Windows, or Docker if Linux
 
-#################################
-# Creating single-node clusters #
-#################################
+Disable Kubernetes in Docker Desktop
+
+
+# Creating single-node clusters 
 
 export KUBECONFIG=$PWD/kubeconfig.yaml
 
@@ -20,34 +18,33 @@ docker container ls
 
 kubectl get nodes
 
-##################
-# Loading images #
-##################
+
+# Loading images 
 
 kind load --help
 
-################################
-# Creating additional clusters #
-################################
+
+# Creating additional clusters 
+
 
 kind create cluster \
     --name another-cluster
 
 docker container ls
 
-#####################
-# Deleting clusters #
-#####################
+
+# Deleting clusters 
+
 
 kind delete cluster --name my-cluster
 
 kind delete cluster --name another-cluster
 
-#####################################
-# Creating clusters through configs #
-#####################################
 
-git clone https://github.com/vfarcic/kind-demo.git
+# Creating clusters through configs 
+
+
+git clone https://github.com/fuad-ahmed/install-kind.git
 
 cd kind-demo
 
@@ -62,16 +59,16 @@ docker container ls
 
 kubectl apply --filename k8s/
 
-# Open http://localhost in a browser
+//Open http://localhost in a browser
 
 kubectl apply \
     --filename https://raw.githubusercontent.com/kubernetes/ingress-nginx/master/deploy/static/provider/kind/deploy.yaml
 
-# Wait for a while and reload the browser
+//Wait for a while and reload the browser
 
-#####################
-# Deleting clusters #
-#####################
+
+# Deleting clusters 
+
 
 kind delete cluster --name kind
 
