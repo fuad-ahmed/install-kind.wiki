@@ -46,7 +46,7 @@ kind delete cluster --name another-cluster
 
 git clone https://github.com/fuad-ahmed/install-kind.git
 
-cd kind-demo
+cd install -kind
 
 cat multi-node.yaml
 
